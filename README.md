@@ -4,23 +4,15 @@ Work on an adult (or otherwise sensitive) web app in a café, on a train or at a
 
 ## Is it for you?
 
-| Your situation | For you? | Why |
-|---|:---:|---|
-| You build an adult or sensitive web app and work in cafés, trains, coworking | ✅ | That is exactly what it is for |
-| You run the app on your own computer (`localhost`) with a dev server | ✅ | It sits in front of that dev server |
-| You are at ease with a terminal and Node.js 18+ | ✅ | You start it and turn it on from the terminal |
-| Your app is built with React (Next.js, Remix, Vite + React…) | ✅ | Best fit, tested with Next.js |
-| Your app uses Vue, Svelte or plain HTML | ⚠️ | Works, but a page with a listed word can stay blank for up to 5 seconds |
-| You use Chrome, Edge, Brave or Arc | ✅ | Tested |
-| You use Firefox or Safari | ⚠️ | Not tested: the image swap may not work |
-| Your dev server runs on HTTPS | ❌ | HTTP only |
-| Your app speaks another language than English or French | ⚠️ | Add your own words to the list |
-| You use Claude Code | ✅ | Bonus: a ready-made `/privacy on` / `/privacy off` command |
-| You are not a developer | ❌ | There is no app to install, only scripts |
-| You want to hide real websites while browsing | ❌ | It only filters your own dev server: use a browser extension |
-| You want NSFW detection or moderation | ❌ | It does not look at images, it replaces all of them |
-| You need the address bar hidden too | ❌ | A page cannot hide its own URL |
-| You want to hide things from someone who uses your computer | ❌ | It only hides your screen from passers-by: the originals are still in your browser |
+| If you… | Is it for you? |
+|---|---|
+| build an adult web app and code in public places | **Yes** |
+| run that app on your own computer (`localhost`) | **Yes** |
+| are not a developer | **No**: it is a developer tool |
+| want to hide real websites while browsing | **No**: only your own app |
+| use Firefox or Safari | **Maybe**: only tested in Chrome |
+| use Vue, Svelte or plain HTML | **Partly**: pages can stay blank for 5 s |
+| run your dev server on HTTPS | **No**: HTTP only |
 
 ## 🚀 Quick start
 
