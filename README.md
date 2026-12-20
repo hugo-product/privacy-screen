@@ -2,16 +2,34 @@
 
 Work on an adult (or otherwise sensitive) web app in a café, on a train or at a coworking desk without showing it to the room.
 
-A small relay sits in front of your local dev server. When the screen is **on**, every photo, video and background image becomes a neutral generated picture, and explicit words become vegetables ("Sexy nude photos" reads "Okra beet photos"). The app stays fully usable: layout, buttons, forms and navigation work as usual. Turn it on before you leave, off when you are back. Your app's code does not change.
+## Is it for you?
 
-- No dependencies: Node.js only.
-- Works with any dev server that serves HTML (Next.js, Vite, Storybook…). Text replacement is safe with React hydration.
-- Open tabs switch by themselves when you toggle the screen: no manual reload.
-- Fail-closed: while the screen is on, a page stays hidden until it has been filtered. If the filter breaks, the page stays hidden and says so.
+| Your situation | For you? | Why |
+|---|:---:|---|
+| You build an adult or sensitive web app and work in cafés, trains, coworking | ✅ | That is exactly what it is for |
+| You run the app on your own computer (`localhost`) with a dev server | ✅ | It sits in front of that dev server |
+| You are at ease with a terminal and Node.js 18+ | ✅ | You start it and turn it on from the terminal |
+| Your app is built with React (Next.js, Remix, Vite + React…) | ✅ | Best fit, tested with Next.js |
+| Your app uses Vue, Svelte or plain HTML | ⚠️ | Works, but a page with a listed word can stay blank for up to 5 seconds |
+| You use Chrome, Edge, Brave or Arc | ✅ | Tested |
+| You use Firefox or Safari | ⚠️ | Not tested: the image swap may not work |
+| Your dev server runs on HTTPS | ❌ | HTTP only |
+| Your app speaks another language than English or French | ⚠️ | Add your own words to the list |
+| You use Claude Code | ✅ | Bonus: a ready-made `/privacy on` / `/privacy off` command |
+| You are not a developer | ❌ | There is no app to install, only scripts |
+| You want to hide real websites while browsing | ❌ | It only filters your own dev server: use a browser extension |
+| You want NSFW detection or moderation | ❌ | It does not look at images, it replaces all of them |
+| You need the address bar hidden too | ❌ | A page cannot hide its own URL |
+| You want to hide things from someone who uses your computer | ❌ | It only hides your screen from passers-by: the originals are still in your browser |
 
-> This is a screen against shoulder surfing, not a security boundary. The originals still reach your browser, your server logs and your dev tools.
+## ⚙️ What it does
 
-## How it works
+- Before you go out, `node privacy.mjs on`. Every photo, video and background image becomes a neutral picture. Explicit and suggestive words become vegetables of about the same length, so the layout barely moves ("Sexy nude photos" reads "Okra beet photos"). The tab icon becomes a neutral dot.
+- Your open tabs switch by themselves, and the app stays fully usable: buttons, forms and navigation work as usual.
+- A page stays hidden until it has been filtered. If the filter breaks, the page stays hidden: it never shows the originals by mistake.
+- Back home, `node privacy.mjs off`. Your app's code never changes, and there are no dependencies: Node.js only.
+
+## How it works in detail
 
 ```
 browser ──▶ relay :3000 ──▶ dev server :3100
@@ -22,7 +40,7 @@ browser ──▶ relay :3000 ──▶ dev server :3100
 
 When the screen is on:
 
-- **Media.** CSS swaps what `<img>`, `<video>` and inline `background-image: url(...)` display (`content: url(...)`, `object-position`), so nothing original is ever painted, even before scripts run. `filter.js` then gives each media its own replacement, picked by a hash of its URL: the same media always gets the same picture, and the page does not flicker on re-render. SVG images (icons, logos) are left alone.
+- **Media.** CSS swaps what `<img>`, `<video>` and inline `background-image: url(...)` display (`content: url(...)`, `object-position`), so nothing original is ever painted, even before scripts run. `filter.js` then gives each media its own replacement, picked by a hash of its URL: the same media always gets the same picture, and the page does not flicker on re-render. SVG images (icons, logos) are left alone. Not covered: drawings in a `<canvas>`, inline `<svg><image>`, background images set in stylesheets (other than `bg-[url(...)]` classes), and `alt` / `aria-label` text.
 - **Words.** `filter.js` replaces whole words from `words.mjs` in text nodes, title included, with the vegetable closest to it in length, so the layout barely moves (the same word always gets the same vegetable, case kept). It waits until React has hydrated a text node before changing it, so React never sees a hydration mismatch. Text fields you type in are never touched.
 - **Tab icon.** Requests for `/favicon*`, `/icon*`, `/apple-icon*` and `/apple-touch-icon*` get a neutral grey-green dot.
 - **Gate.** The page body stays transparent until the first full pass leaves nothing to replace. Client-side navigation is covered by a `MutationObserver`, which runs before the browser paints.
@@ -71,13 +89,6 @@ node privacy.mjs status   # state, and which ports are behind the relay
 ## Using it from Claude Code
 
 `skill/SKILL.md` is a [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that adds a `/privacy on|off` command. Copy it to `~/.claude/skills/privacy/SKILL.md` and set the path to `privacy.mjs` in it.
-
-## Limitations
-
-- Canvas, inline `<svg><image>`, CSS background images set in stylesheets (other than `bg-[url(...)]` classes) and `alt` / `aria-label` text are not replaced.
-- Text React never takes over (raw HTML injected with `dangerouslySetInnerHTML`) is replaced after a 5-second fallback, so such a page can stay hidden for up to 5 seconds.
-- Server logs and dev tools still show original URLs and text, and so does the address bar.
-- `content: url(...)` on `<img>` is not supported everywhere: check your browser before relying on it.
 
 ## License
 
