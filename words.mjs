@@ -11,10 +11,16 @@ export const WORDS = [
   "erotic*", "sensual*", "seduc*", "lust", "lustful", "moan*", "lingerie", "thong*",
   "stripper*", "striptease", "milf*", "hentai", "slut*", "whore*", "bitch*", "dildo*", "vibrator*",
   "masturb*",
+  // Sexual positions and acts (phrases count as one word)
+  "doggy*", "doggy style", "cowgirl*", "reverse cowgirl", "revcow*", "missionary", "sixty-nine",
+  "spooning", "scissoring", "piledriver", "full nelson", "prone bone", "legs up", "facesitting",
+  "face sitting", "titjob*", "titfuck*", "footjob*", "rimming", "rimjob*", "fingering", "squirt*",
+  "gangbang*", "blowbang*", "bukkake", "threesome*", "foursome*", "orgy", "orgies", "pov",
   // Français
   "nue", "nues", "seins", "sein", "téton*", "chatte*", "cul", "baise*", "salope*", "pute*",
   "branle*", "jouir", "jouis", "orgasme*", "érot*", "fesse*", "fellation*", "sodomie*",
-  "cochonne*", "coquine*", "strip-tease",
+  "cochonne*", "coquine*", "strip-tease", "levrette", "missionnaire", "andromaque",
+  "soixante-neuf", "partouze*",
 ];
 
 // Common vegetables with no double meaning (no eggplant, cucumber, carrot, zucchini or asparagus).

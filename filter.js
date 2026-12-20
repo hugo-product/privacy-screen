@@ -75,7 +75,8 @@
   };
 
   // ---- Words ----
-  const stems = CFG.words.map((w) =>
+  // Longest first, so "reverse cowgirl" wins over "cowgirl" and "doggy style" over "doggy*".
+  const stems = [...CFG.words].sort((x, y) => y.replace("*", "").length - x.replace("*", "").length).map((w) =>
     w.endsWith("*") ? w.slice(0, -1) + "\\p{L}*" : w,
   );
   const WORD_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:${stems.join("|")})(?![\\p{L}\\p{N}])`, "giu");
