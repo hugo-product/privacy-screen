@@ -2,7 +2,7 @@
 
 Work on an adult (or otherwise sensitive) web app in a café, on a train or at a coworking desk without showing it to the room.
 
-A small relay sits in front of your local dev server. When the screen is **on**, every photo, video and background image becomes a neutral generated picture, and explicit words become vegetables ("Sexy nude photos" reads "Pois chou photos"). The app stays fully usable: layout, buttons, forms and navigation work as usual. Turn it on before you leave, off when you are back. Your app's code does not change.
+A small relay sits in front of your local dev server. When the screen is **on**, every photo, video and background image becomes a neutral generated picture, and explicit words become vegetables ("Sexy nude photos" reads "Okra beet photos"). The app stays fully usable: layout, buttons, forms and navigation work as usual. Turn it on before you leave, off when you are back. Your app's code does not change.
 
 - No dependencies: Node.js only.
 - Works with any dev server that serves HTML (Next.js, Vite, Storybook…). Text replacement is safe with React hydration.
@@ -63,7 +63,7 @@ node privacy.mjs status   # state, and which ports are behind the relay
 ## Customizing
 
 - **Words:** `words.mjs`. A trailing `*` matches any ending (`porn*` covers "porno" and "pornography"). Matching ignores case and takes whole words only, so `ass` never touches "assets". Edits apply at the next page load.
-- **Vegetables:** also in `words.mjs`. They are French, chosen to have no double meaning (no aubergine, no cucumber), and cover lengths from 3 to 17 letters: each word gets the closest one.
+- **Vegetables:** also in `words.mjs`. They are chosen to have no double meaning (no eggplant, cucumber, carrot or zucchini) and cover lengths from 3 to 16 letters: each word gets the closest one.
 - **Pictures:** edit `make-images.mjs` and run `node make-images.mjs`, or drop your own SVG files in `img/` with the same names (`p0`–`p9` portrait, `s0`–`s9` square, `l0`–`l9` landscape).
 
 ## Using it from Claude Code

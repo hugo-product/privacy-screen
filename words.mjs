@@ -17,11 +17,12 @@ export const WORDS = [
   "cochonne*", "coquine*", "strip-tease",
 ];
 
-// Common vegetables a French speaker knows, with no double meaning. Each word gets the one
-// closest to its own length, so lengths from 3 to 17 letters are all covered.
+// Common vegetables with no double meaning (no eggplant, cucumber, carrot, zucchini or asparagus).
+// Each word gets the one closest to its own length, so lengths from 3 to 16 letters are all covered.
 export const VEGETABLES = [
-  "ail", "pois", "chou", "navet", "radis", "mâche", "endive", "céleri", "panais", "blette", "oignon",
-  "laitue", "brocoli", "épinard", "potiron", "poivron", "cresson", "fenouil", "échalote", "rutabaga",
-  "salsifis", "artichaut", "betterave", "chou-rave", "pissenlit", "chou-fleur", "petit pois",
-  "topinambour", "haricot vert", "patate douce", "pomme de terre", "chou romanesco", "chou de Bruxelles",
+  "pea", "yam", "kale", "leek", "okra", "beet", "chard", "onion", "radish", "turnip", "celery",
+  "endive", "fennel", "squash", "parsnip", "lettuce", "spinach", "shallot", "cabbage", "broccoli",
+  "rutabaga", "kohlrabi", "beetroot", "artichoke", "green bean", "watercress", "cauliflower",
+  "bell pepper", "swiss chard", "sweet potato", "napa cabbage", "savoy cabbage", "collard greens",
+  "brussels sprout", "butternut squash",
 ];
