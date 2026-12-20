@@ -22,6 +22,37 @@ Work on an adult (or otherwise sensitive) web app in a café, on a train or at a
 | You need the address bar hidden too | ❌ | A page cannot hide its own URL |
 | You want to hide things from someone who uses your computer | ❌ | It only hides your screen from passers-by: the originals are still in your browser |
 
+## 🚀 Quick start
+
+1. Get it (once):
+
+   ```bash
+   git clone https://github.com/hugo-product/privacy-screen.git ~/privacy-screen
+   ```
+
+2. Start your dev server through the relay. Instead of `npx next dev`, run:
+
+   ```bash
+   node ~/privacy-screen/run.mjs 3000 3100 npx next dev --port 3100
+   ```
+
+   Open `http://localhost:3000` as usual. Other dev servers: see [Setup](#setup).
+
+3. Before you go out, turn the screen on. Back home, turn it off:
+
+   ```bash
+   node ~/privacy-screen/privacy.mjs on
+   node ~/privacy-screen/privacy.mjs off
+   ```
+
+4. Using Claude Code? Install the `/privacy` command:
+
+   ```bash
+   mkdir -p ~/.claude/skills/privacy && sed "s|/path/to/privacy-screen|$HOME/privacy-screen|g" ~/privacy-screen/skill/SKILL.md > ~/.claude/skills/privacy/SKILL.md
+   ```
+
+   Then type `/privacy on` or `/privacy off` in Claude Code.
+
 ## ⚙️ What it does
 
 - Before you go out, `node privacy.mjs on`. Every photo, video and background image becomes a neutral picture. Explicit and suggestive words become vegetables of about the same length, so the layout barely moves ("Sexy nude photos" reads "Okra beet photos"). The tab icon becomes a neutral dot.
@@ -51,17 +82,13 @@ When the screen is on:
 
 Requires Node.js 18+. Tested in Chromium-based browsers.
 
-```bash
-git clone https://github.com/hugo-product/privacy-screen.git
-```
-
 Start your dev server on an inner port, with the relay on the port you normally use. `run.mjs` starts both and stops both:
 
 ```bash
 # node run.mjs <public port> <inner port> <dev server command...>
-node /path/to/privacy-screen/run.mjs 3000 3100 npx next dev --port 3100
-node /path/to/privacy-screen/run.mjs 5173 5273 npx vite --port 5273
-node /path/to/privacy-screen/run.mjs 6006 6106 npx storybook dev -p 6106 --no-open
+node ~/privacy-screen/run.mjs 3000 3100 npx next dev --port 3100
+node ~/privacy-screen/run.mjs 5173 5273 npx vite --port 5273
+node ~/privacy-screen/run.mjs 6006 6106 npx storybook dev -p 6106 --no-open
 ```
 
 Keep opening `http://localhost:3000` as before. Never open the inner port: it is not filtered.
@@ -88,7 +115,7 @@ node privacy.mjs status   # state, and which ports are behind the relay
 
 ## Using it from Claude Code
 
-`skill/SKILL.md` is a [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that adds a `/privacy on|off` command. Copy it to `~/.claude/skills/privacy/SKILL.md` and set the path to `privacy.mjs` in it.
+`skill/SKILL.md` is a [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that adds a `/privacy on|off` command. The command in [Quick start](#-quick-start) installs it for a clone in `~/privacy-screen`. Cloned elsewhere? Replace `$HOME/privacy-screen` in that command with your path.
 
 ## License
 
