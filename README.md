@@ -62,7 +62,7 @@ node privacy.mjs status   # state, and which ports are behind the relay
 
 ## Customizing
 
-- **Words:** `words.mjs`. A trailing `*` matches any ending (`porn*` covers "porno" and "pornography"). Matching ignores case and takes whole words only, so `ass` never touches "assets". Edits apply at the next page load.
+- **Words:** `words.mjs`. A trailing `*` matches any ending (`porn*` covers "porno" and "pornography"). Matching ignores case and takes whole words only, so `ass` never touches "assets". Edits apply at the next page load. Put words specific to your project (a brand name, your app's own wording) in `words.local.mjs`, which git ignores: `export const WORDS = ["..."];`
 - **Vegetables:** also in `words.mjs`. They are chosen to have no double meaning (no eggplant, cucumber, carrot or zucchini) and cover lengths from 3 to 16 letters: each word gets the closest one.
 - **Pictures:** edit `make-images.mjs` and run `node make-images.mjs`, or drop your own SVG files in `img/` with the same names (`p0`–`p9` portrait, `s0`–`s9` square, `l0`–`l9` landscape).
 

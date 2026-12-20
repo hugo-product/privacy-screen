@@ -1,7 +1,14 @@
 // Words the privacy screen replaces with vegetables. Edits apply at the next page load.
 // A trailing * matches any ending (porn* -> porno, pornography).
 // Matching ignores case and only takes whole words, so "ass" never touches "assets".
-export const WORDS = [
+// Project-specific words (a brand name, your app's own wording) go in words.local.mjs, which git
+// ignores: export const WORDS = ["..."]. It is merged into this list.
+let LOCAL_WORDS = [];
+try {
+  LOCAL_WORDS = (await import(`./words.local.mjs?v=${Date.now()}`)).WORDS ?? [];
+} catch {}
+
+const BASE_WORDS = [
   // English
   "sex*", "porn*", "nsfw", "xxx", "nude", "nudes", "nudity", "naked", "topless", "undress*",
   "boob*", "breast*", "tits", "titty", "titties", "nipple*", "pussy", "pussies", "vagina*",
@@ -21,7 +28,14 @@ export const WORDS = [
   "branle*", "jouir", "jouis", "orgasme*", "érot*", "fesse*", "fellation*", "sodomie*",
   "cochonne*", "coquine*", "strip-tease", "levrette", "missionnaire", "andromaque",
   "soixante-neuf", "partouze*",
+  // Suggestive words that give away an adult app, even without explicit content
+  "spicy", "hot", "hottie*", "sultry", "steamy", "naughty", "flirt*", "lewd", "uncensored",
+  "unfiltered", "explicit", "adult", "intimate", "intimacy", "girlfriend*", "boyfriend*", "girl",
+  "girls", "babe", "babes", "waifu*", "bikini*", "busty", "curvy", "thicc", "petite", "teen", "teens",
+  "camgirl*", "onlyfans", "escort*", "mistress*", "domme", "dungeon*", "slave*", "unblur*",
 ];
+
+export const WORDS = [...BASE_WORDS, ...LOCAL_WORDS];
 
 // Common vegetables with no double meaning (no eggplant, cucumber, carrot, zucchini or asparagus).
 // Each word gets the one closest to its own length, so lengths from 3 to 16 letters are all covered.

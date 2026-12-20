@@ -35,8 +35,9 @@ const CSS = [
 // filter.js and words.mjs are read again when they change, so an edit applies at the next page load.
 const WORDS_FILE = path.join(DIR, "words.mjs");
 let words = { at: -1 };
+const LOCAL_WORDS_FILE = path.join(DIR, "words.local.mjs");
 async function loadWords() {
-  const at = fs.statSync(WORDS_FILE).mtimeMs;
+  const at = fs.statSync(WORDS_FILE).mtimeMs + (fs.existsSync(LOCAL_WORDS_FILE) ? fs.statSync(LOCAL_WORDS_FILE).mtimeMs : 0);
   if (at !== words.at) words = { at, ...(await import(`./words.mjs?v=${at}`)) };
   return words;
 }
