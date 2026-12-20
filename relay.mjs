@@ -55,6 +55,16 @@ const filterFor = async (state) => {
 const LOCAL_CSS_FILE = path.join(DIR, "privacy.local.css");
 const localCss = () => (fs.existsSync(LOCAL_CSS_FILE) ? fs.readFileSync(LOCAL_CSS_FILE, "utf8").replace(/<\/style/gi, "") : "");
 
+// CRC-32 for the PNG chunks (zlib.crc32 only exists from Node 22.2).
+const crc32 = (buf) => {
+  let c = 0xffffffff;
+  for (const b of buf) {
+    c ^= b;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  }
+  return (c ^ 0xffffffff) >>> 0;
+};
+
 // Neutral tab icon: a 32x32 grey-green dot, drawn as a PNG (every browser takes PNG favicons).
 const NEUTRAL_ICON = (() => {
   const size = 32;
@@ -72,7 +82,7 @@ const NEUTRAL_ICON = (() => {
     len.writeUInt32BE(data.length);
     const body = Buffer.concat([Buffer.from(type), data]);
     const crc = Buffer.alloc(4);
-    crc.writeUInt32BE(zlib.crc32(body));
+    crc.writeUInt32BE(crc32(body));
     return Buffer.concat([len, body, crc]);
   };
   const ihdr = Buffer.alloc(13);
