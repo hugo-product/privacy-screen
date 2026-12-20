@@ -8,6 +8,7 @@ import net from "node:net";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import { readState } from "./state.mjs";
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -49,9 +50,52 @@ const filterFor = async (state) => {
     .replaceAll("__CONFIG__", JSON.stringify({ words: WORDS, vegetables: VEGETABLES, perShape: PER_SHAPE }));
 };
 
+// Project-specific CSS (hiding a logo, say) goes in privacy.local.css, which git ignores. Read on
+// each page load while the screen is on.
+const LOCAL_CSS_FILE = path.join(DIR, "privacy.local.css");
+const localCss = () => (fs.existsSync(LOCAL_CSS_FILE) ? fs.readFileSync(LOCAL_CSS_FILE, "utf8").replace(/<\/style/gi, "") : "");
+
+// Neutral tab icon: a 32x32 grey-green dot, drawn as a PNG (every browser takes PNG favicons).
+const NEUTRAL_ICON = (() => {
+  const size = 32;
+  const raw = Buffer.alloc(size * (size * 4 + 1));
+  for (let y = 0; y < size; y++) {
+    raw[y * (size * 4 + 1)] = 0;
+    for (let x = 0; x < size; x++) {
+      const d = Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2);
+      const a = Math.max(0, Math.min(1, size / 2 - 1 - d + 0.5));
+      raw.set([110, 140, 120, Math.round(a * 255)], y * (size * 4 + 1) + 1 + x * 4);
+    }
+  }
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(zlib.crc32(body));
+    return Buffer.concat([len, body, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(size, 0);
+  ihdr.writeUInt32BE(size, 4);
+  ihdr.set([8, 6, 0, 0, 0], 8);
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk("IHDR", ihdr),
+    chunk("IDAT", zlib.deflateSync(raw)),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+})();
+// Tab and home-screen icons, whatever the framework names them.
+const ICON_PATH = /^\/(favicon[^/]*|icon[^/]*|apple-icon[^/]*|apple-touch-icon[^/]*)$/i;
+const sendIcon = (res) => {
+  res.writeHead(200, { "content-type": "image/png", "cache-control": "no-store" });
+  res.end(NEUTRAL_ICON);
+};
+
 const injection = (state) =>
   state === "on"
-    ? `<style id="__privacy-style">${CSS}</style><script src="/__privacy/filter.js?s=on"></script>`
+    ? `<style id="__privacy-style">${CSS}\n${localCss()}</style><script src="/__privacy/filter.js?s=on"></script>`
     : `<script src="/__privacy/filter.js?s=off" async></script>`;
 
 // ---- Minimal WebSocket push of the state (one connection per tab, no polling) ----
@@ -105,6 +149,8 @@ export function startRelay({ listenPort, targetPort }) {
         () => res.writeHead(500).end(), // the page then stays hidden
       );
     }
+    if (url.startsWith("/__privacy/icon.png")) return void sendIcon(res);
+    if (ICON_PATH.test(url.split("?")[0]) && readState() === "on") return void sendIcon(res);
     if (url === "/__privacy/state") {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
       return void res.end(JSON.stringify({ state: readState() }));

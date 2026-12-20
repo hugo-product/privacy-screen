@@ -24,6 +24,7 @@ When the screen is on:
 
 - **Media.** CSS swaps what `<img>`, `<video>` and inline `background-image: url(...)` display (`content: url(...)`, `object-position`), so nothing original is ever painted, even before scripts run. `filter.js` then gives each media its own replacement, picked by a hash of its URL: the same media always gets the same picture, and the page does not flicker on re-render. SVG images (icons, logos) are left alone.
 - **Words.** `filter.js` replaces whole words from `words.mjs` in text nodes, title included, with the vegetable closest to it in length, so the layout barely moves (the same word always gets the same vegetable, case kept). It waits until React has hydrated a text node before changing it, so React never sees a hydration mismatch. Text fields you type in are never touched.
+- **Tab icon.** Requests for `/favicon*`, `/icon*`, `/apple-icon*` and `/apple-touch-icon*` get a neutral grey-green dot.
 - **Gate.** The page body stays transparent until the first full pass leaves nothing to replace. Client-side navigation is covered by a `MutationObserver`, which runs before the browser paints.
 - **Peek.** Hold **Option/Alt** and hover a media to see the original, one at a time.
 - **State.** `state.json`, written by `privacy.mjs`. Each relay watches it and pushes the change to open tabs over a WebSocket (one per tab, no polling). The state survives restarts.
@@ -64,6 +65,7 @@ node privacy.mjs status   # state, and which ports are behind the relay
 
 - **Words:** `words.mjs`. A trailing `*` matches any ending (`porn*` covers "porno" and "pornography"). Matching ignores case and takes whole words only, so `ass` never touches "assets". Edits apply at the next page load. Put words specific to your project (a brand name, your app's own wording) in `words.local.mjs`, which git ignores: `export const WORDS = ["..."];`
 - **Vegetables:** also in `words.mjs`. They are chosen to have no double meaning (no eggplant, cucumber, carrot or zucchini) and cover lengths from 3 to 16 letters: each word gets the closest one.
+- **Your own CSS:** put rules specific to your project in `privacy.local.css`, which git ignores. It is applied while the screen is on, for example to swap your logo for the neutral dot: `img[src*="my-logo"]:not(#x) { content: url(/__privacy/icon.png) !important; }` (the `:not(#x)` beats the rule that keeps SVG images).
 - **Pictures:** edit `make-images.mjs` and run `node make-images.mjs`, or drop your own SVG files in `img/` with the same names (`p0`–`p9` portrait, `s0`–`s9` square, `l0`–`l9` landscape).
 
 ## Using it from Claude Code
@@ -74,7 +76,7 @@ node privacy.mjs status   # state, and which ports are behind the relay
 
 - Canvas, inline `<svg><image>`, CSS background images set in stylesheets (other than `bg-[url(...)]` classes) and `alt` / `aria-label` text are not replaced.
 - Text React never takes over (raw HTML injected with `dangerouslySetInnerHTML`) is replaced after a 5-second fallback, so such a page can stay hidden for up to 5 seconds.
-- Server logs and dev tools still show original URLs and text.
+- Server logs and dev tools still show original URLs and text, and so does the address bar.
 - `content: url(...)` on `<img>` is not supported everywhere: check your browser before relying on it.
 
 ## License
